@@ -1,0 +1,176 @@
+ 
+
+
+ 
+.nebula-input {
+  position: relative;
+}
+
+.nebula-input .input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #2a2a3a;
+  background: #00000f;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  border-radius: 8px;
+  transition: all 0.4s ease-out;
+}
+
+.nebula-input .user-label {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  pointer-events: none;
+  color: #6a6a8a;
+  transition: all 0.4s ease-out;
+  background: #00000f;
+  padding: 0 5px;
+}
+
+.nebula-input .input:focus {
+  border-color: #b56aff;
+  box-shadow:
+    0 5px 8px rgba(181, 106, 255, 0.3),
+    0 10px 20px rgba(181, 106, 255, 0.2),
+    0 15px 40px rgba(181, 106, 255, 0.15),
+    0 20px 60px rgba(181, 106, 255, 0.1);
+}
+
+.nebula-input .input:focus ~ .user-label,
+.nebula-input .input:valid ~ .user-label {
+  transform: translateY(-25px);
+  font-size: 12px;
+  color: #d18cff;
+  left: 10px;
+}
+
+.nebula-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  top: 50%;
+  left: 10px;
+  filter: blur(0.8px);
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+.nebula-input .input:focus ~ .nebula-particle {
+  animation: nebula-float 2s forwards ease-out;
+}
+
+.nebula-button {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #b56aff;
+  background: linear-gradient(135deg, #b56aff 0%, #6de2ffe8 100%);
+  color: #00000f;
+  font-size: 16px;
+  font-weight: bold;
+  outline: none;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:
+    0 4px 8px rgba(181, 106, 255, 0.2),
+    0 8px 16px rgba(109, 242, 255, 0.1);
+}
+
+.nebula-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.nebula-button:hover::before {
+  left: 100%;
+}
+
+.nebula-button:hover {
+  background: linear-gradient(135deg, #d18cff 0%, #8df3ff 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 20px rgba(181, 106, 255, 0.4),
+    0 16px 40px rgba(109, 242, 255, 0.2),
+    0 0 20px rgba(181, 106, 255, 0.3);
+  animation: nebula-pulse 2s infinite;
+}
+
+.nebula-button:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow:
+    0 2px 8px rgba(181, 106, 255, 0.3),
+    0 4px 16px rgba(109, 242, 255, 0.15);
+  transition: all 0.1s ease;
+}
+
+.nebula-title {
+  background: linear-gradient(135deg, #b56aff 0%, #6df2ff 50%, #c774ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow:
+    0 0 20px rgba(181, 106, 255, 0.5),
+    0 0 40px rgba(109, 242, 255, 0.3);
+  animation: nebula-title-glow 3s ease-in-out infinite alternate;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+@keyframes nebula-title-glow {
+  0% {
+    text-shadow:
+      0 0 20px rgba(181, 106, 255, 0.5),
+      0 0 40px rgba(109, 242, 255, 0.3);
+  }
+  100% {
+    text-shadow:
+      0 0 30px rgba(181, 106, 255, 0.8),
+      0 0 60px rgba(109, 242, 255, 0.5),
+      0 0 80px rgba(199, 116, 255, 0.3);
+  }
+}
+
+@keyframes nebula-pulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 20px rgba(181, 106, 255, 0.4),
+      0 16px 40px rgba(109, 242, 255, 0.2),
+      0 0 20px rgba(181, 106, 255, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 8px 25px rgba(181, 106, 255, 0.6),
+      0 16px 50px rgba(109, 242, 255, 0.3),
+      0 0 30px rgba(181, 106, 255, 0.5);
+  }
+}
+
+@keyframes nebula-float {
+  0% {
+    transform: translate(0, -50%) scale(0.8);
+    opacity: 0;
+    background: #c774ff;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(calc(var(--x) * 140px), calc(var(--y) * 35px))
+      scale(1.1);
+    opacity: 0;
+    background: #6df2ff;
+  }
+}

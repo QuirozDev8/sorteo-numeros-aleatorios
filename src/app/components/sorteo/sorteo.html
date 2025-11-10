@@ -2,12 +2,12 @@
   
   <h1 class="text-center nebula-title py-4">¡Que comience el sorteo! 🍀</h1>
 
-  <form  style=" width: 600px;">
+  <form  style=" width: 600px;" (ngSubmit)="onSubmit(sorteoForm)" #sorteoForm="ngForm">
      
     <div class="row mb-3">
       <div class="col-6">
         <div class="nebula-input">
-          <input required="" type="number" name="desde" autocomplete="off" class="input" />
+          <input required="" type="number" name="desde" [(ngModel)]="desde" autocomplete="off" class="input" min="0" />
           <label class="user-label">Desde</label>
 
           <div class="nebula-particle" style="--x: 0.2; --y: -0.4; --delay: 0.1s"></div>
@@ -20,7 +20,7 @@
       </div> 
       <div class="col-6">
         <div class="nebula-input">
-          <input required="" type="number" name="hasta" autocomplete="off" class="input" />
+          <input required="" type="number" name="hasta" [(ngModel)]="hasta" autocomplete="off" class="input" min="0" />
           <label class="user-label">Hasta</label>
 
           <div class="nebula-particle" style="--x: -0.3; --y: -0.5; --delay: 0.2s"></div>
@@ -37,7 +37,7 @@
     <div class="row mb-3">
       <div class="col-12">
         <div class="nebula-input">
-          <input required="" type="number" name="numerosAElegir" autocomplete="off" class="input" />
+          <input required="" type="number" name="numerosAElegir" [(ngModel)]="numerosAElegir" autocomplete="off" class="input" min="0" />
           <label class="user-label">Números a elegir</label>
 
           <div class="nebula-particle" style="--x: 0.1; --y: -0.3; --delay: 0.3s"></div>
@@ -53,7 +53,7 @@
      
     <div class="row">
       <div class="col-12">
-        <button type="submit" class="nebula-button">Inciar Sorteo 🎡🎲</button>
+        <button type="submit" class="nebula-button">Iniciar Sorteo...🎲</button>
       </div>
     </div>
   </form>

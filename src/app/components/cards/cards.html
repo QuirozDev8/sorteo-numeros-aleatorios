@@ -2,14 +2,15 @@
 
 <div class="container mt-5">
     <div class="row">
-        <h2 class="text-center tItulo-confeti"> Numeros Elegidos </h2>
+        <h2 class="text-center tItulo-confeti"> Numeros Elegidos! </h2>
          
     </div>
     
-    <div class="row mt-3">
+    <div class="row mt-3 ">
         <!--FOR CON LO NUMEROS ELEGIDOS-->
-        <div *ngFor="let number of numbers; let i = index" class="col-cards col-4 col-md-3 col-lg-2" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)">
-            <div class="card my-4" [class.flipped]="flippedCards[i]">
+
+        <div *ngFor="let number of numbers; let i = index" class="col-cards col-4 col-md-3 col-lg-2 " (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)">
+            <div class="card my-4 mx-" [class.flipped]="flippedCards[i]">
                 <div class="back">
                   <div class="red"></div>
                   <div class="text">UNO</div>

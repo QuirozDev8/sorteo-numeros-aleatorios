@@ -218,36 +218,21 @@
 
 .tItulo-confeti {
     font-family: 'Arial Black', sans-serif;
-    font-size: 3rem; /* Tamaño reducido pero impactante */
+    font-size: 2.5rem; /* Tamaño reducido para evitar que se oculte */
     font-weight: 900;
     text-align: center;
     letter-spacing: 0.15em; /* Espaciado entre letras para mayor legibilidad y estilo */
-    /* Gradiente multicolor festivo expandido */
-    background: linear-gradient(135deg,
-        #ff4757, /* Rojo vibrante */
-        #ffa502, /* Naranja */
-        #ffd32a, /* Amarillo */
-        #2ed573, /* Verde */
-        #1e90ff, /* Azul */
-        #8e44ad, /* Púrpura */
-        #ff6b6b, /* Rosa */
-        #feca57  /* Dorado */
-    );
-    background-size: 600% 600%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: white;
     text-shadow:
         0px 0px 20px rgba(255, 255, 255, 0.8), /* Resplandor blanco intenso */
-        0px 0px 40px rgba(255, 215, 0, 0.6), /* Resplandor dorado */
-        0px 0px 60px rgba(255, 69, 0, 0.4); /* Resplandor naranja */
+        0px 0px 40px rgba(255, 255, 255, 0.6), /* Resplandor blanco */
+        0px 0px 60px rgba(255, 255, 255, 0.4); /* Resplandor blanco */
     filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5)); /* Sombra proyectada */
-    animation:
-        gradient-animation 4s ease infinite,
-        pulse 3s ease-in-out infinite alternate;
+    animation: pulse 3s ease-in-out infinite alternate;
     transition: transform 0.3s ease, filter 0.3s ease;
     cursor: pointer;
+    z-index: 10; /* Asegurar que esté por encima de otros elementos */
+    position: relative;
 }
 
 .tItulo-confeti:hover {

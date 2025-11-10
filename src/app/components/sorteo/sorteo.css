@@ -1,7 +1,3 @@
- 
-
-
- 
 .nebula-input {
   position: relative;
 }
@@ -9,9 +5,9 @@
 .nebula-input .input {
   width: 100%;
   padding: 15px;
-  border: 2px solid #2a2a3a;
-  background: #00000f;
-  color: white;
+  border: 2px solid #696969;
+  background: #2F2F2F; 
+  color: #D3D3D3; 
   font-size: 16px;
   outline: none;
   border-radius: 8px;
@@ -23,26 +19,26 @@
   left: 15px;
   top: 15px;
   pointer-events: none;
-  color: #6a6a8a;
+  color: #696969; /* Gris oscuro */
   transition: all 0.4s ease-out;
-  background: #00000f;
+  background: #2F2F2F; /* Gris muy oscuro */
   padding: 0 5px;
 }
 
 .nebula-input .input:focus {
-  border-color: #b56aff;
+  border-color: #696969; /* Gris oscuro */
   box-shadow:
-    0 5px 8px rgba(181, 106, 255, 0.3),
-    0 10px 20px rgba(181, 106, 255, 0.2),
-    0 15px 40px rgba(181, 106, 255, 0.15),
-    0 20px 60px rgba(181, 106, 255, 0.1);
+    0 5px 8px rgba(105, 105, 105, 0.5), /* Gris oscuro */
+    0 10px 20px rgba(105, 105, 105, 0.4),
+    0 15px 40px rgba(105, 105, 105, 0.3),
+    0 20px 60px rgba(105, 105, 105, 0.2);
 }
 
 .nebula-input .input:focus ~ .user-label,
 .nebula-input .input:valid ~ .user-label {
   transform: translateY(-25px);
   font-size: 12px;
-  color: #d18cff;
+  color: #696969; /* Gris oscuro */
   left: 10px;
 }
 
@@ -67,9 +63,9 @@
 .nebula-button {
   width: 100%;
   padding: 15px;
-  border: 2px solid #b56aff;
-  background: linear-gradient(135deg, #b56aff 0%, #6de2ffe8 100%);
-  color: #00000f;
+  border: 2px solid #696969; /* Gris oscuro */
+  background: linear-gradient(135deg, #696969 0%, #A9A9A9 100%); /* Gris oscuro a gris medio */
+  color: #D3D3D3; /* Gris claro */
   font-size: 16px;
   font-weight: bold;
   outline: none;
@@ -79,8 +75,8 @@
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow:
-    0 4px 8px rgba(181, 106, 255, 0.2),
-    0 8px 16px rgba(109, 242, 255, 0.1);
+    0 4px 8px rgba(105, 105, 105, 0.3), /* Gris oscuro */
+    0 8px 16px rgba(169, 169, 169, 0.2); /* Gris medio */
 }
 
 .nebula-button::before {
@@ -90,7 +86,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transition: left 0.5s;
 }
 
@@ -99,31 +95,33 @@
 }
 
 .nebula-button:hover {
-  background: linear-gradient(135deg, #d18cff 0%, #8df3ff 100%);
+  background: linear-gradient(135deg, #696969 0%, #808080 100%); /* Gris oscuro a gris */
   transform: translateY(-3px) scale(1.02);
   box-shadow:
-    0 8px 20px rgba(181, 106, 255, 0.4),
-    0 16px 40px rgba(109, 242, 255, 0.2),
-    0 0 20px rgba(181, 106, 255, 0.3);
+    0 8px 20px rgba(105, 105, 105, 0.6), /* Gris oscuro */
+    0 16px 40px rgba(169, 169, 169, 0.4), /* Gris medio */
+    0 0 20px rgba(105, 105, 105, 0.5);
   animation: nebula-pulse 2s infinite;
 }
 
 .nebula-button:active {
   transform: translateY(-1px) scale(0.98);
   box-shadow:
-    0 2px 8px rgba(181, 106, 255, 0.3),
-    0 4px 16px rgba(109, 242, 255, 0.15);
+    0 2px 8px rgba(105, 105, 105, 0.4),
+    0 4px 16px rgba(169, 169, 169, 0.3);
   transition: all 0.1s ease;
 }
 
 .nebula-title {
-  background: linear-gradient(135deg, #b56aff 0%, #6df2ff 50%, #c774ff 100%);
+  background: linear-gradient(135deg, #696969 0%, #A9A9A9 50%, #D3D3D3 100%); /* Gris oscuro, gris medio, gris claro */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow:
-    0 0 20px rgba(181, 106, 255, 0.5),
-    0 0 40px rgba(109, 242, 255, 0.3);
+    0 0 5px rgba(255, 255, 255, 0.5), /* Brillo blanco reducido */
+    0 0 20px rgba(105, 105, 105, 0.8), /* Gris oscuro */
+    0 0 40px rgba(169, 169, 169, 0.6), /* Gris medio */
+    0 0 60px rgba(211, 211, 211, 0.2); /* Gris claro reducido */
   animation: nebula-title-glow 3s ease-in-out infinite alternate;
   font-weight: bold;
   letter-spacing: 2px;
@@ -132,29 +130,31 @@
 @keyframes nebula-title-glow {
   0% {
     text-shadow:
-      0 0 20px rgba(181, 106, 255, 0.5),
-      0 0 40px rgba(109, 242, 255, 0.3);
+      0 0 5px rgba(198, 196, 196, 0.5), /* Brillo blanco reducido */
+      0 0 20px rgba(105, 105, 105, 0.8),
+      0 0 40px rgba(169, 169, 169, 0.6);
   }
   100% {
     text-shadow:
-      0 0 30px rgba(181, 106, 255, 0.8),
-      0 0 60px rgba(109, 242, 255, 0.5),
-      0 0 80px rgba(199, 116, 255, 0.3);
+      0 0 10px rgba(255, 255, 255, 0.7), /* Brillo blanco reducido */
+      0 0 40px rgba(105, 105, 105, 1),
+      0 0 80px rgba(169, 169, 169, 0.8),
+      0 0 120px rgba(211, 211, 211, 0.4); /* Gris claro reducido */
   }
 }
 
 @keyframes nebula-pulse {
   0%, 100% {
     box-shadow:
-      0 8px 20px rgba(181, 106, 255, 0.4),
-      0 16px 40px rgba(109, 242, 255, 0.2),
-      0 0 20px rgba(181, 106, 255, 0.3);
+      0 8px 20px rgba(105, 105, 105, 0.6),
+      0 16px 40px rgba(169, 169, 169, 0.4),
+      0 0 20px rgba(105, 105, 105, 0.5);
   }
   50% {
     box-shadow:
-      0 8px 25px rgba(181, 106, 255, 0.6),
-      0 16px 50px rgba(109, 242, 255, 0.3),
-      0 0 30px rgba(181, 106, 255, 0.5);
+      0 8px 25px rgba(105, 105, 105, 0.8),
+      0 16px 50px rgba(169, 169, 169, 0.6),
+      0 0 30px rgba(105, 105, 105, 0.7);
   }
 }
 
@@ -162,7 +162,7 @@
   0% {
     transform: translate(0, -50%) scale(0.8);
     opacity: 0;
-    background: #c774ff;
+    background: #696969; /* Gris oscuro */
   }
   20% {
     opacity: 0.8;
@@ -171,6 +171,6 @@
     transform: translate(calc(var(--x) * 140px), calc(var(--y) * 35px))
       scale(1.1);
     opacity: 0;
-    background: #6df2ff;
+    background: #A9A9A9; /* Gris medio */
   }
 }

@@ -1,5 +1,5 @@
- 
-.container-fluid {
+/*  
+ .container-fluid {
   width: 100%;
   height: 100%;
   --color: #1e1e1e;
@@ -29,4 +29,16 @@
       transparent
     );
   background-size: 55px 55px;
+}  */
+
+
+.container-fluid{
+  background-image: url('/img/fondo_final.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100vw;
+  min-height: 100vh; /* Cambiar a min-height para permitir expansión */
 }
+
+

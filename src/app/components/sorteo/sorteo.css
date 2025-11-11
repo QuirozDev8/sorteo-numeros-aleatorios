@@ -113,7 +113,7 @@
 }
 
 .nebula-title {
-  background: linear-gradient(135deg, #696969 0%, #A9A9A9 50%, #D3D3D3 100%); /* Gris oscuro, gris medio, gris claro */
+  background: linear-gradient(135deg, #ffffff 0%, #fcd146 50%, #ffffff 100%); /* Gris oscuro, gris medio, gris claro */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -130,7 +130,7 @@
 @keyframes nebula-title-glow {
   0% {
     text-shadow:
-      0 0 5px rgba(198, 196, 196, 0.5), /* Brillo blanco reducido */
+      0 0 5px rgba(230, 214, 72, 0.801), /* Brillo blanco reducido */
       0 0 20px rgba(105, 105, 105, 0.8),
       0 0 40px rgba(169, 169, 169, 0.6);
   }

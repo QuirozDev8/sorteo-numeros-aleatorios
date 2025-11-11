@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
 
 
 export class Sorteo {
-  desde: number = 0;
+  desde: number = 1;
   hasta: number = 0;
   numerosAElegir: number = 0;
   numerosSelecionados: number[] = [] ;
@@ -54,7 +54,7 @@ export class Sorteo {
 
       // Aplicar Fisher–Yates Shuffle
       for (let i = numeros.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = this.numAleatorios(i+1);
         [numeros[i], numeros[j]] = [numeros[j], numeros[i]]; // Intercambio
       }
 
@@ -63,6 +63,11 @@ export class Sorteo {
   }
 
  
-
+  numAleatorios(max: number): number{
+    const array = new Uint32Array(1);
+   
+     crypto.getRandomValues(array);
+     return Math.floor(array[0] / (0xffffffff + 1) * max);
+  }
 }
  

@@ -6,7 +6,7 @@
   width: 100%;
   padding: 15px;
   border: 2px solid #696969;
-  background: #2F2F2F; 
+  background: #505050; 
   color: #D3D3D3; 
   font-size: 16px;
   outline: none;
@@ -38,7 +38,7 @@
 .nebula-input .input:valid ~ .user-label {
   transform: translateY(-25px);
   font-size: 12px;
-  color: #696969; /* Gris oscuro */
+  color: #7b7b7b; /* Gris oscuro */
   left: 10px;
 }
 
@@ -64,7 +64,7 @@
   width: 100%;
   padding: 15px;
   border: 2px solid #696969; /* Gris oscuro */
-  background: linear-gradient(135deg, #696969 0%, #A9A9A9 100%); /* Gris oscuro a gris medio */
+  background: linear-gradient(135deg, #014A04 0%, #05a11d 100%); /* Gris oscuro a gris medio */
   color: #D3D3D3; /* Gris claro */
   font-size: 16px;
   font-weight: bold;
@@ -95,13 +95,14 @@
 }
 
 .nebula-button:hover {
-  background: linear-gradient(135deg, #696969 0%, #808080 100%); /* Gris oscuro a gris */
+  background: linear-gradient(135deg, #62bd58 0%, #8deb82 100%); /* Gris oscuro a gris */
   transform: translateY(-3px) scale(1.02);
   box-shadow:
     0 8px 20px rgba(105, 105, 105, 0.6), /* Gris oscuro */
     0 16px 40px rgba(169, 169, 169, 0.4), /* Gris medio */
     0 0 20px rgba(105, 105, 105, 0.5);
   animation: nebula-pulse 2s infinite;
+  color: rgb(20, 81, 1);
 }
 
 .nebula-button:active {
@@ -158,7 +159,7 @@
   }
 }
 
-@keyframes nebula-float {
+@keyframes nebula-float { 
   0% {
     transform: translate(0, -50%) scale(0.8);
     opacity: 0;

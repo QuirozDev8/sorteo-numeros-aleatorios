@@ -1,22 +1,21 @@
- 
-
 <!-- From Uiverse.io by Gautammsharma -->
-<div class="container-fluid min-vh-100  d-flex justify-content-center align-items-center  ">
 
-<!--     <router-outlet />
 
-    @if(currentView === 'sorteo') {
-      <app-sorteo (sorteoCompleted)="onSorteoCompleted($event)"></app-sorteo>
-    }
+<div class="container-fluid main min-vh-100 d-flex justify-content-center flex-column position-relative">
+  <!--  -->
+  <router-outlet />
 
-    @if(currentView === 'video') {
-      <app-video (videoEnded)="onVideoEnded()"></app-video>
-    }
+  @if(currentView === 'sorteo') {
+  <app-sorteo (sorteoCompleted)="onSorteoCompleted($event)"></app-sorteo>
+  } @if(currentView === 'video') {
+  <app-video (videoEnded)="onVideoEnded()"></app-video>
+  } @if(currentView === 'cards') {
+  <app-cards [numbers]="selectedNumbers"></app-cards>
+  }
 
-    @if(currentView === 'cards') {
-      <app-cards [numbers]="selectedNumbers"></app-cards>
-    } -->
-      <app-cards [numbers]="[17, 11,11,11,11,33,22, 22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22]"></app-cards>
-      <!-- <app-cards [numbers]="[17,  22, 22 , 99, 22]"></app-cards> -->
-      
+  <div class="position-absolute bottom-0 end-0 pe-4">
+    <div class="text-light d-flex justify-content-end">
+      <app-music></app-music>
+    </div>
   </div>
+</div>

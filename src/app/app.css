@@ -32,7 +32,7 @@
 }  */
 
 
-.container-fluid{
+.main{
   background-image: url('/img/NAVIDAD1.jpg');
   background-size: cover;
   background-position: center;
@@ -42,4 +42,13 @@
   min-height: 100vh;
 }
 
-
+.footer{
+  background-image: url('/img/NAVIDAD1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 10vh;
+  width: 100vw;
+;
+}

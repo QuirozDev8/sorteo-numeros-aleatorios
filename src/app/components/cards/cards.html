@@ -7,13 +7,15 @@
   </div>
 
 <div class="row ">
-   <div class=" ficha" *ngFor="let number of numbers; let i = index" [class.flipped]="flippedCards[i]" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)" tabindex="0">
+   <div class=" ficha m-auto" *ngFor="let number of numbers; let i = index" [class.flipped]="flippedCards[i]" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)" tabindex="0">
     <div class="inner">
       <img src="/img/fichacasino2.png" alt="Ficha frontal" class="imagen-ficha frente" />
       <img src="/img/ficha_num.png" alt="Ficha reverso" class="imagen-ficha reverso" />
       <span class="numero pb-2">{{ number }}</span>
     </div>
-  </div>
+   </div>
+</div>
 </div>
 
-</div>
+<!--carousel-->
+

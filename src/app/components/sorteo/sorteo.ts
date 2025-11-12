@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgForm } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { catchError } from 'rxjs';
 
 
 @Component({
@@ -37,12 +38,19 @@ export class Sorteo {
   generarNumeros(desde: number, hasta: number, cantidad: number): number[] {
      
     // Validaciones básicas
-      if (desde > hasta) {
+    if(cantidad <= 0){
+      alert("La cantidad de números a elegir debe ser mayor a 0.")
+      throw new Error("La cantidad de números a elegir debe ser mayor a 0.");
+    }  
+    
+    if (desde > hasta) {
+        alert("El valor 'desde' no puede ser mayor que 'hasta'.")
         throw new Error("El valor 'desde' no puede ser mayor que 'hasta'.");
       }
 
       const rango = hasta - desde + 1;
       if (cantidad > rango) {
+        alert("La cantidad de números a elegir no puede ser mayor que el rango disponible.")
         throw new Error("La cantidad de números a elegir no puede ser mayor que el rango disponible.");
       }
 

@@ -33,12 +33,13 @@
 
 
 .container-fluid{
-  background-image: url('/img/propuesta1.png');
+  background-image: url('/img/NAVIDAD1.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
   width: 100vw;
-  min-height: 100vh; /* Cambiar a min-height para permitir expansión */
+  min-height: 100vh;
 }
 
 

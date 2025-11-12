@@ -1,32 +1,19 @@
-<div class="container mt-5">
-  <div class="row">
-    <h2 class="text-center tItulo-confeti">¡FELICES GANADORES!</h2>
+
+
+<div class="container fichas-container">
+
+  <div class="row" >
+    <h2 class="tItulo-confeti my-3" >¡FELICES GANADORES!</h2>
   </div>
 
-  <div class="row mt-3 d-flex justify-content-evenly">
-    <!--FOR CON LO NUMEROS ELEGIDOS-->
-
-    <div
-      *ngFor="let number of numbers; let i = index"
-      class="col-cards col-4 col-md-3 col-lg-2"
-      (mouseenter)="onMouseEnter(i)"
-      (mouseleave)="onMouseLeave(i)"
-    >
-    
-      <div class="card my-3" [class.flipped]="flippedCards[i]">
-        <div class="back">
-          <div class="red"></div>
-          <div class="text">UNO</div>
-        </div>
-        <div class="front" [style.background-color]="getFrontColor(i)">
-          <div class="red" [style.background-color]="getFrontColor(i)"></div>
-          <!--numeros aleatorios-->
-          <div class="text-top">{{ number }}</div>
-          <div class="text-num-center">{{ number }}</div>
-          <div class="text-bottom">{{ number }}</div>
-        </div>
-      </div>
-
+<div class="row ">
+   <div class=" ficha" *ngFor="let number of numbers; let i = index" [class.flipped]="flippedCards[i]" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)" tabindex="0">
+    <div class="inner">
+      <img src="/img/fichacasino2.png" alt="Ficha frontal" class="imagen-ficha frente" />
+      <img src="/img/ficha_num.png" alt="Ficha reverso" class="imagen-ficha reverso" />
+      <span class="numero pb-2">{{ number }}</span>
     </div>
   </div>
+</div>
+
 </div>

@@ -95,22 +95,22 @@
 }
 
 .nebula-button:hover {
-  background: linear-gradient(135deg, #62bd58 0%, #8deb82 100%); /* Gris oscuro a gris */
-  transform: translateY(-3px) scale(1.02);
-  box-shadow:
-    0 8px 20px rgba(105, 105, 105, 0.6), /* Gris oscuro */
-    0 16px 40px rgba(169, 169, 169, 0.4), /* Gris medio */
-    0 0 20px rgba(105, 105, 105, 0.5);
-  animation: nebula-pulse 2s infinite;
-  color: rgb(20, 81, 1);
+    background: linear-gradient(135deg, #62bd58 0%, #8deb82 100%); /* Gris oscuro a gris */
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 8px 20px rgba(105, 105, 105, 0.6), /* Gris oscuro */
+      0 16px 40px rgba(169, 169, 169, 0.4), /* Gris medio */
+      0 0 20px rgba(105, 105, 105, 0.5);
+    animation: nebula-pulse 2s infinite;
+    color: rgb(32, 57, 24);
 }
 
 .nebula-button:active {
-  transform: translateY(-1px) scale(0.98);
-  box-shadow:
-    0 2px 8px rgba(105, 105, 105, 0.4),
-    0 4px 16px rgba(169, 169, 169, 0.3);
-  transition: all 0.1s ease;
+    transform: translateY(-1px) scale(0.98);
+    box-shadow:
+      0 2px 8px rgba(105, 105, 105, 0.4),
+      0 4px 16px rgba(169, 169, 169, 0.3);
+    transition: all 0.1s ease;
 }
 
 .nebula-title {

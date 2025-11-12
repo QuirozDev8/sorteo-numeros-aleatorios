@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 
@@ -12,12 +12,16 @@ import { CommonModule } from '@angular/common';
 })
 
 
-export class Cards implements OnChanges {
-  openCard: boolean = false;
+export class Cards implements OnInit, OnChanges {
+ // openCard: boolean = false;
   @Input() numbers: number[] = [];
-  unoColors: string[] = ['#cb0323', '#007bff', '#ffc107', '#28a745']; // Rojo, Azul, Amarillo, Verde
   flippedCards: boolean[] = [];
   hoverTimeouts: any[] = [];
+
+  ngOnInit() {
+    this.flippedCards = new Array(this.numbers.length).fill(false);
+    this.hoverTimeouts = new Array(this.numbers.length).fill(null);
+  }
 
   ngOnChanges() {
     this.flippedCards = new Array(this.numbers.length).fill(false);
@@ -41,13 +45,16 @@ export class Cards implements OnChanges {
     }
   }
 
+  toggleFlip(index: number) {
+    this.flippedCards[index] = !this.flippedCards[index];
+  }
+
   flipCard(index: number) {
     if (!this.flippedCards[index]) {
       this.flippedCards[index] = true;
     }
   }
 
-  getFrontColor(index: number): string {
-    return this.unoColors[index % this.unoColors.length];
-  }
+  
+
 }

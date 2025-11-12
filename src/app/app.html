@@ -3,7 +3,7 @@
 <!-- From Uiverse.io by Gautammsharma -->
 <div class="container-fluid min-vh-100  d-flex justify-content-center align-items-center  ">
 
-    <router-outlet />
+<!--     <router-outlet />
 
     @if(currentView === 'sorteo') {
       <app-sorteo (sorteoCompleted)="onSorteoCompleted($event)"></app-sorteo>
@@ -15,6 +15,8 @@
 
     @if(currentView === 'cards') {
       <app-cards [numbers]="selectedNumbers"></app-cards>
-    }
-
+    } -->
+      <app-cards [numbers]="[17, 11,11,11,11,33,22, 22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22,17,  22, 22 , 99, 22, 22]"></app-cards>
+      <!-- <app-cards [numbers]="[17,  22, 22 , 99, 22]"></app-cards> -->
+      
   </div>

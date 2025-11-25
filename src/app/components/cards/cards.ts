@@ -1,5 +1,7 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SorteoDataService } from '../../services/sorteo-data.service';
 
 
 
@@ -12,20 +14,22 @@ import { CommonModule } from '@angular/common';
 })
 
 
-export class Cards implements OnInit, OnChanges {
- // openCard: boolean = false;
-  @Input() numbers: number[] = [];
+export class Cards implements OnInit {
+  // openCard: boolean = false;
+  numbers: number[] = [];
+  itemId: number = 1;
   flippedCards: boolean[] = [];
   hoverTimeouts: any[] = [];
 
-  ngOnInit() {
-    this.flippedCards = new Array(this.numbers.length).fill(false);
-    this.hoverTimeouts = new Array(this.numbers.length).fill(null);
-  }
+  constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}
 
-  ngOnChanges() {
-    this.flippedCards = new Array(this.numbers.length).fill(false);
-    this.hoverTimeouts = new Array(this.numbers.length).fill(null);
+  ngOnInit() {
+    this.route.paramMap.subscribe(params => {
+      this.itemId = +params.get('itemId')! || 1;
+      this.numbers = this.sorteoDataService.getNumbers(this.itemId);
+      this.flippedCards = new Array(this.numbers.length).fill(false);
+      this.hoverTimeouts = new Array(this.numbers.length).fill(null);
+    });
   }
 
   // efecto hover solo si

@@ -1,21 +1,7 @@
-<!-- From Uiverse.io by Gautammsharma -->
 
 
-<div class="container-fluid main min-vh-100 d-flex justify-content-center flex-column position-relative">
-  <!--  -->
-  <router-outlet />
+<router-outlet />
 
-  @if(currentView === 'sorteo') {
-  <app-sorteo (sorteoCompleted)="onSorteoCompleted($event)"></app-sorteo>
-  } @if(currentView === 'video') {
-  <app-video (videoEnded)="onVideoEnded()"></app-video>
-  } @if(currentView === 'cards') {
-  <app-cards [numbers]="selectedNumbers"></app-cards>
-  }
+ 
 
-  <div class="position-absolute bottom-0 end-0 pe-4">
-    <div class="text-light d-flex justify-content-end">
-      <app-music></app-music>
-    </div>
-  </div>
-</div>
+

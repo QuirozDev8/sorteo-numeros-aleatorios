@@ -5,10 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { catchError } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SorteoDataService } from '../../services/sorteo-data.service';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-sorteo',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   standalone: true,
   templateUrl: './sorteo.html',
   styleUrl: './sorteo.css',
@@ -30,21 +30,16 @@ export class Sorteo implements OnInit {
   puedes_ser_lo_que_quieras_ser = [
     5,12,22,27,34,49,61,76,89,97,111,136,120,142,158,173,181
   ];
-
+ 
   exclusionLists: Map<number, number[]> = new Map();
-  sorteadosAcumulados: Map<number, number[]> = new Map();
 
   constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.itemId = +params.get('itemId')! || 1;
-      if (!this.exclusionLists.has(this.itemId)) {
-        this.exclusionLists.set(this.itemId, [...this.puedes_ser_lo_que_quieras_ser]);
-      }
-      if (!this.sorteadosAcumulados.has(this.itemId)) {
-        this.sorteadosAcumulados.set(this.itemId, []);
-      }
+      const prevSorteados = this.sorteoDataService.getSorteadosAcumulados(this.itemId);
+      this.exclusionLists.set(this.itemId, [...this.puedes_ser_lo_que_quieras_ser, ...prevSorteados]);
     });
   }
 
@@ -61,10 +56,9 @@ export class Sorteo implements OnInit {
       const currentExclusions = this.exclusionLists.get(this.itemId)!;
       currentExclusions.push(...this.numerosSelecionados);
 
-      // Agregar a sorteados acumulados
-      const currentSorteados = this.sorteadosAcumulados.get(this.itemId)!;
-      currentSorteados.push(...this.numerosSelecionados);
-      console.log(`Números sorteados acumulados para el ítem ${this.itemId} (excluyendo por defecto):`, currentSorteados);
+      // Agregar a sorteados acumulados en servicio
+      this.sorteoDataService.addSorteados(this.itemId, this.numerosSelecionados);
+      console.log(`Números sorteados acumulados para el ítem ${this.itemId} \n Lista: \n`, this.sorteoDataService.getSorteadosAcumulados(this.itemId));
 
       // Guardar números en el servicio
       this.sorteoDataService.setNumbers(this.itemId, this.numerosSelecionados);

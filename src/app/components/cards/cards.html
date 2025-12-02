@@ -1,23 +1,52 @@
 
   
-  <div class="container-fluid main">
-    <div class="row justify-content-center">
-      <div class="fichas-container">
-        <h2 class="text-light text-center">¡FELICES GANADORES!</h2>
-        <div class="fichas d-flex justify-content-center flex-wrap">
-          <div class="ficha"
-            *ngFor="let number of numbers; let i = index" [class.flipped]="flippedCards[i]" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)" tabindex="0">
-            <div class="inner">
-              <img src="/img/fichacasino2.png" alt="Ficha frontal" class="imagen-ficha frente" />
-              <img src="/img/ficha_num.png" alt="Ficha reverso" class="imagen-ficha reverso" />
-              <span class="numero pb-2">{{ number }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- <app-footer></app-footer> -->
-  </div>
-    
+  <div class="container-fluid main d-flex flex-column">
+   <!--Icon regresar-->
+   <div class="text-start mb-3 pt-2">
+         <a routerLink="/" class="text-light text-decoration-none">
+           <i class="fa-solid fa-house fa-1x"></i>
+         </a>
+       </div>
+
+   <div class="row justify-content-center flex-grow-1">
+     <div class="fichas-container">
+       <h2 class="text-light text-center">¡FELICES GANADORES!</h2>
+
+       <div class="fichas d-flex justify-content-center flex-wrap">
+         <!--fichas-->
+         <div class="ficha mx-2 my-1"
+           *ngFor="let number of numbers; let i = index" [class.flipped]="flippedCards[i]" (mouseenter)="onMouseEnter(i)" (mouseleave)="onMouseLeave(i)" tabindex="0">
+           <div class="inner">
+             <img src="/img/fichacasino2.png" alt="Ficha frontal" class="imagen-ficha frente" />
+             <img src="/img/ficha_num.png" alt="Ficha reverso" class="imagen-ficha reverso" />
+             <span class="numero pb-2">{{ number }}</span>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+     <!-- Cajas de regalos -->
+     <div class="row mt-auto ">
+       <div class="col d-flex justify-content-end align-items-end ps-3 pb-2">
+         <i class="fa-solid fa-gift icon" *ngFor="let prize of prizes; let i = index" (click)="selectedPrize = i" data-bs-toggle="modal" data-bs-target="#prizeModal"></i>
+       </div>
+     </div>
+
+     <!-- Modal -->
+     <div class="modal fade" id="prizeModal" tabindex="-1" aria-labelledby="prizeModalLabel" aria-hidden="true">
+       <div class="modal-dialog modal-dialog-centered">
+         <div class="modal-content">
+           <div class="modal-header">
+             <h5 class="modal-title" id="prizeModalLabel">🎉 ¡Felicitaciones a los ganadores! 🎉</h5>
+             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+           </div>
+           <div class="modal-body text-center">
+             <img [src]="prizes[selectedPrize]" alt="Premio" class="img-fluid img">
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
  

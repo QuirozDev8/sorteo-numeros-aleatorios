@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SorteoDataService } from '../../services/sorteo-data.service';
 
 
@@ -8,7 +8,7 @@ import { SorteoDataService } from '../../services/sorteo-data.service';
 
 @Component({
   selector: 'app-cards',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './cards.html',
   styleUrl: './cards.css',
 })
@@ -20,6 +20,16 @@ export class Cards implements OnInit {
   itemId: number = 1;
   flippedCards: boolean[] = [];
   hoverTimeouts: any[] = [];
+  selectedPrize: number = 0;
+ 
+  prizes: string[] = [
+    'https://i.pinimg.com/1200x/04/e8/15/04e81592b22b9762121ed8ef24e0726d.jpg',
+    '/img/vaca.jpg',
+    '/img/chorramito.jpg',
+    '/img/logoVs.png',
+    '/img/ficha_num.png',
+    '/img/fichacasino2.png'
+  ];
 
   constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}
 

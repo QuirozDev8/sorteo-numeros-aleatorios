@@ -28,9 +28,11 @@ export class Sorteo implements OnInit {
   itemId: number = 1; // Default to 1
 
   puedes_ser_lo_que_quieras_ser = [
-    5,12,22,27,34,49,61,76,89,97,111,136,120,142,158,173,181
+    5,12,20,23,27,31,34,49,52,61,66,76,89,97,111,121,126,135,137,142,158,167,173,176,179
   ];
- 
+
+ //32,38,48
+
   exclusionLists: Map<number, number[]> = new Map();
 
   constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}

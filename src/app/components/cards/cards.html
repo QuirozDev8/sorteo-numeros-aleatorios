@@ -1,6 +1,6 @@
 
   
-  <div class="container-fluid main d-flex flex-column">
+  <div class="container-fluid main d-flex flex-column fade-in">
    <!--Icon regresar-->
    <div class="text-start mb-3 pt-2">
          <a routerLink="/" class="text-light text-decoration-none">
@@ -29,24 +29,42 @@
      <!-- Cajas de regalos -->
      <div class="row mt-auto ">
        <div class="col d-flex justify-content-end align-items-end ps-3 pb-2">
-         <i class="fa-solid fa-gift icon" *ngFor="let prize of prizes; let i = index" (click)="selectedPrize = i" data-bs-toggle="modal" data-bs-target="#prizeModal"></i>
+         <i class="fa-solid fa-gift icon" *ngFor="let prize of prizes; let i = index" (click)="openModal(i)"></i>
        </div>
      </div>
 
      <!-- Modal -->
-     <div class="modal fade" id="prizeModal" tabindex="-1" aria-labelledby="prizeModalLabel" aria-hidden="true">
-       <div class="modal-dialog modal-dialog-centered">
-         <div class="modal-content">
+     <div *ngIf="showModal" class="modal fade show d-block " tabindex="-1" aria-labelledby="prizeModalLabel" aria-hidden="true">
+       <div class="modal-dialog modal-dialog-centered " >
+         <div class="modal-content  "  >
            <div class="modal-header">
              <h5 class="modal-title" id="prizeModalLabel">🎉 ¡Felicitaciones a los ganadores! 🎉</h5>
-             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+             <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
            </div>
            <div class="modal-body text-center">
-             <img [src]="prizes[selectedPrize]" alt="Premio" class="img-fluid img">
+            @if(selectedPrize === 0){
+              <video  
+                    width="100%"
+                    class="video object-fit-cover  rounded "
+                    height="100%"
+                    autoplay
+                    muted
+                    src="video/video_pramact.mp4"
+                    style="border: 5px solid #929292;" >
+                    Your browser does not support the video tag.
+              </video>
+
+            }@else {
+              <img [src]="prizes[selectedPrize]" alt="Premio" class="img-fluid img">
+            }
            </div>
          </div>
        </div>
      </div>
+
+     <div *ngIf="showModal" class="modal-backdrop fade show" (click)="closeModal()"></div>
+
+     
    </div>
 
  

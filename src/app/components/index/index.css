@@ -3,20 +3,75 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
-  width: 100vw;
-  min-height: 100vh;
- }
+ background-attachment: fixed;
+ width: 100vw;
+ min-height: 100vh;
+}
+
+.hero-title{
+  position: relative;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  letter-spacing: 0.05em;
+  background: linear-gradient(45deg, #ffffff, #f0ffff, #fff8dc, #f5fffa, #e6e6fa, #ffffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+  text-shadow:
+    0 0 5px rgba(255,255,255,0.8),
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 15px rgba(255,255,255,0.4),
+    0 0 20px rgba(173,216,230,0.3),
+    0 0 25px rgba(255,250,205,0.2);
+}
+
+.hero-title::after{
+  content: "";
+  position: absolute;
+  inset: 55% 8% auto 8%;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(255,215,0,0.8), rgba(255,255,255,0.9), rgba(173,216,230,0.7), rgba(255,215,0,0.8));
+  background-size: 200% 200%;
+  animation: twinkle 3.5s ease-in-out infinite, lineShimmer 4s ease-in-out infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes shimmer{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+@keyframes glow{
+  0%{
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+  }
+  100%{
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.8)) drop-shadow(0 0 25px rgba(173,216,230,0.4));
+  }
+}
+
+@keyframes twinkle{
+  0%, 100%{ opacity: 0.35; transform: scaleX(0.9); }
+  50%{ opacity: 0.9; transform: scaleX(1.05); }
+}
+
+@keyframes lineShimmer{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
   
  .img{
    mix-blend-mode: multiply; /* o screen, lighten, darken */
  }
-
+ 
 
 .card {
-  width: 440px;
-  height: 280px;
-  background: #c7c7c7;
+  width: 380px;
+  height: 260px;
+  background: #353535;
   color: black;
   position: relative;
   border-radius: 2.5em;

@@ -21,14 +21,12 @@ export class Cards implements OnInit {
   flippedCards: boolean[] = [];
   hoverTimeouts: any[] = [];
   selectedPrize: number = 0;
+  showModal: boolean = false;
  
   prizes: string[] = [
     'https://i.pinimg.com/1200x/04/e8/15/04e81592b22b9762121ed8ef24e0726d.jpg',
     '/img/vaca.jpg',
-    '/img/chorramito.jpg',
-    '/img/logoVs.png',
-    '/img/ficha_num.png',
-    '/img/fichacasino2.png'
+    '/img/chorramito.jpg'
   ];
 
   constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}
@@ -69,6 +67,13 @@ export class Cards implements OnInit {
     }
   }
 
-  
+  openModal(i: number) {
+    this.selectedPrize = i;
+    this.showModal = true;
+  }
+
+  closeModal() {
+    this.showModal = false;
+  }
 
 }

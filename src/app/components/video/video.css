@@ -19,3 +19,17 @@
     transform: scale(1);
   }
 }
+.video-fade-out {
+  animation: fadeOutVideo 1.5s ease-in forwards;
+}
+
+@keyframes fadeOutVideo {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}

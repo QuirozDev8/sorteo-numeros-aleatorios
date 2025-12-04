@@ -26,7 +26,10 @@ export class Video implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     const video = this.videoElement.nativeElement;
     video.addEventListener('ended', () => {
-      this.router.navigate(['/cards', this.itemId]);
+      this.videoElement.nativeElement.classList.add('video-fade-out');
+      setTimeout(() => {
+        this.router.navigate(['/cards', this.itemId]);
+      }, 1500);
     });
   }
 }

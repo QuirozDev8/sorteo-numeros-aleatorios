@@ -13,6 +13,7 @@
   font-family: 'Dancing Script', cursive;
   font-size: clamp(3.5rem, 6vw, 5rem);
   letter-spacing: 0.05em;
+  
   background: linear-gradient(45deg, #ffffff, #f0ffff, #fff8dc, #f5fffa, #e6e6fa, #ffffff);
   background-size: 300% 300%;
   -webkit-background-clip: text;

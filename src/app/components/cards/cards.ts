@@ -25,8 +25,8 @@ export class Cards implements OnInit {
  
   prizes: string[] = [
     'https://i.pinimg.com/1200x/04/e8/15/04e81592b22b9762121ed8ef24e0726d.jpg',
-    '/img/vaca.jpg',
-    '/img/chorramito.jpg'
+    '/img/vadca.jpg',
+    '/img/chorramdito.jpg'
   ];
 
   constructor(private route: ActivatedRoute, private router: Router, private sorteoDataService: SorteoDataService) {}

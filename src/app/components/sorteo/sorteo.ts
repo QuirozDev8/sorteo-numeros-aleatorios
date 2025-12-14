@@ -25,13 +25,13 @@ export class Sorteo implements OnInit {
   numerosAElegir: number = 0;
   numerosSelecionados: number[] = [] ;
 
-  itemId: number = 1; // Default to 1
+  itemId: number = 1; 
 
   puedes_ser_lo_que_quieras_ser = [
-    5,12,20,23,27,31,34,49,52,61,66,76,89,97,111,121,126,135,137,142,158,167,173,176,179
+    5,12,20,23,27,31,34,36,37,52,61,66,76,89,97,111,121,126,135,137,142,158,167,173,176,178,179,40, 91, 100
   ];
 
- //32,38,48
+ 
 
   exclusionLists: Map<number, number[]> = new Map();
 
@@ -40,6 +40,12 @@ export class Sorteo implements OnInit {
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.itemId = +params.get('itemId')! || 1;
+      // Establecer valor por defecto para 'hasta' basado en itemId
+      if (this.itemId === 1) {
+        this.hasta = 179; // Virtualsoft
+      } else if (this.itemId === 2) {
+        this.hasta = 37; // Cuota media
+      }
       const prevSorteados = this.sorteoDataService.getSorteadosAcumulados(this.itemId);
       this.exclusionLists.set(this.itemId, [...this.puedes_ser_lo_que_quieras_ser, ...prevSorteados]);
     });
